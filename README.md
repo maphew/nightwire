@@ -39,6 +39,8 @@ cd nightwire
 sh install.sh
 ```
 
+On Windows, from PowerShell instead: `powershell -ExecutionPolicy Bypass -File .\install.ps1`
+
 The installer leaves your keybindings alone and refuses to overwrite an existing layout. Already using Nightwire? See [how to update](INSTALL.md#update). For machine names, shortcuts, and other details, see the [full installation guide](INSTALL.md).
 
 ## Set up agent handoffs

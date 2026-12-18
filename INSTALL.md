@@ -3,8 +3,8 @@
 ## You need
 
 - Herdr 0.1.18 or later. Start it one time before you install.
-- macOS or Linux with `sh`. Windows with Git for Windows has been tested but
-  isn't supported yet: see [Windows](#windows).
+- macOS or Linux with `sh`, or Windows with PowerShell (Windows PowerShell 5.1
+  or PowerShell 7). Git for Windows works too: see [Windows](#windows).
 
 ## Steps
 
@@ -15,8 +15,14 @@
    sh nightwire/install.sh
    ```
 
+   On Windows, from PowerShell in the repo folder:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
    The script copies these files into `~/.config/herdr-app` (or
-   `$HERDR_APP_HOME`):
+   `$HERDR_APP_HOME`, or `%HERDR_APP_HOME%` on Windows):
    - `layouts/nightwire.json` and `layouts/nightwire.svg`
    - `themes/nightwire.json`
    - ten mods: `nightwire-sidebar`, `-status`, `-pane`, `-home`,
@@ -36,6 +42,13 @@ From the folder that holds your clone:
 ```sh
 git -C nightwire pull
 sh nightwire/install.sh --update
+```
+
+On Windows, from PowerShell:
+
+```powershell
+git -C nightwire pull
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Update
 ```
 
 The script moves your current Nightwire layout, theme and mods to
@@ -325,18 +338,21 @@ supported yet.
 
 - Herdr needs the Microsoft Visual C++ x64 runtime, which Server Core doesn't
   include.
-- Run `sh nightwire/install.sh` from Git Bash in a terminal in your desktop
-  session. Over SSH, `herdr-app check` can't open its window, so the script
-  copies everything and then says the mods were not checked.
+- Use `install.ps1` from PowerShell, or `sh install.sh` from Git Bash, in a
+  terminal in your desktop session. Over SSH, `herdr-app check` can't open
+  its window, so the script copies everything and then says the mods were not
+  checked. `install.ps1 -Update` does the same backup and machine.js restore
+  as `install.sh --update`.
 - The Exchange panel, Tasks included, runs its non-Git commands through Git
   for Windows' own shell, so Git's `usr\bin` doesn't need to be on `PATH`.
   That needs Git 2.47 or later, which can name its shell. A
   task's URL opens through `explorer.exe`, for http and https links only.
 - If you cloned v1.4 or earlier on Windows with Git's default
   `core.autocrlf=true`, `git pull` leaves most files with CRLF line endings,
-  and `install.sh --update` copies them that way. They work, but to get LF
+  and `install.ps1 -Update` (or `install.sh --update`) copies them that way.
+  They work, but to get LF
   files as the repo has them, run this once after the pull and before
-  `install.sh --update` (or run `--update` again afterwards). It discards
+  `install.ps1 -Update` (or run it again afterwards). It discards
   any local changes in the clone:
 
   ```sh
